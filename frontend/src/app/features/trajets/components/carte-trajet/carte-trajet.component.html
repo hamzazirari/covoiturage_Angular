@@ -1,0 +1,8 @@
+<article class="trajet-card" [class.complet]="trajet().statut === 'COMPLET'">
+  <h2>{{ trajet().villeDepart }} → {{ trajet().villeArrivee }}</h2>
+  <p>Date : {{ trajet().date }}</p>
+  <p>Heure : {{ trajet().heure }}</p>
+  <p>Prix : {{ trajet().prix }} €</p>
+  <p>Places restantes : {{ trajet().placesRestantes }}</p>
+  <p>Statut : {{ trajet().statut | statutTrajet }}</p>
+</article>

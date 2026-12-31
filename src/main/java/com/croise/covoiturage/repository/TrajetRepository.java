@@ -2,6 +2,7 @@ package com.croise.covoiturage.repository;
 
 import com.croise.covoiturage.dto.TrajetRechercheResponseDTO;
 import com.croise.covoiturage.entity.Trajet;
+import com.croise.covoiturage.enums.StatutTrajet;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,9 +11,20 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 public interface TrajetRepository extends JpaRepository<Trajet, Long> {
+
+    @Query("""
+            SELECT DISTINCT t FROM Trajet t
+            JOIN FETCH t.conducteur
+            JOIN FETCH t.vehicule
+            JOIN FETCH t.pointsArret
+            WHERE t.statut = :statut
+            ORDER BY t.dateDepart ASC
+            """)
+    List<Trajet> findWithDetailsByStatutOrderByDateDepartAsc(@Param("statut") StatutTrajet statut);
 
     @Query("""
             SELECT DISTINCT t FROM Trajet t

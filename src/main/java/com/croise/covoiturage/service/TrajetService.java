@@ -6,11 +6,13 @@ import com.croise.covoiturage.dto.TrajetResponseDTO;
 import com.croise.covoiturage.repository.ReservationRepository;
 import org.springframework.data.domain.Page;
 
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public interface TrajetService {
+
+    List<TrajetResponseDTO> listerTrajets();
 
     TrajetResponseDTO publier(TrajetRequestDTO dto);
 

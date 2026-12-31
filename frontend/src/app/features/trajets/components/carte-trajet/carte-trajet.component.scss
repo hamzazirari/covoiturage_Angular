@@ -1,0 +1,11 @@
+.trajet-card {
+  display: block;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+}
+
+.trajet-card.complet {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}

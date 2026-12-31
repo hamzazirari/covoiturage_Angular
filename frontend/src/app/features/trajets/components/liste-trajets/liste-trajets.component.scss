@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  padding: 1.5rem;
+}
+
+.filtres,
+.liste-trajets {
+  display: grid;
+  gap: 1rem;
+}
+
+.filtres {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.filtres label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.liste-trajets {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}

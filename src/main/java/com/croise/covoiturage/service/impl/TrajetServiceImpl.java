@@ -51,6 +51,15 @@ public class TrajetServiceImpl implements TrajetService {
     private final PointArretMapper pointArretMapper;
 
     @Override
+    @Transactional(readOnly = true)
+    public List<TrajetResponseDTO> listerTrajets() {
+        return trajetRepository.findWithDetailsByStatutOrderByDateDepartAsc(StatutTrajet.PUBLIE)
+                .stream()
+                .map(this::construireReponseAvecPlacesRestantes)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public TrajetResponseDTO publier(TrajetRequestDTO dto) {
 
         // 1 verif conducteur existe

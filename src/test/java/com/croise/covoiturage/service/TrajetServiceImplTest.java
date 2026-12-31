@@ -87,6 +87,26 @@ class TrajetServiceImplTest {
     }
 
     @Test
+    void listerTrajets_retourneLesTrajetsPubliesAvecPlacesRestantes() {
+        Trajet trajet = new Trajet();
+        trajet.setId(10L);
+        trajet.setPlacesProposees(3);
+        TrajetResponseDTO reponse = new TrajetResponseDTO(
+                10L, "Rabat", "Marrakech", LocalDateTime.now(), 3, 0,
+                StatutTrajet.PUBLIE, 1L, "Hamid", 1L, List.of());
+
+        when(trajetRepository.findWithDetailsByStatutOrderByDateDepartAsc(StatutTrajet.PUBLIE))
+                .thenReturn(List.of(trajet));
+        when(trajetMapper.toResponseDTO(trajet)).thenReturn(reponse);
+        when(trajetRepository.compterPlacesReservees(10L)).thenReturn(1);
+
+        List<TrajetResponseDTO> resultats = trajetService.listerTrajets();
+
+        assertThat(resultats).hasSize(1);
+        assertThat(resultats.get(0).placesRestantes()).isEqualTo(2);
+    }
+
+    @Test
     void publier_casNominal_doitReussir() {
         // ARRANGE : préparer les données et le comportement des mocks
         TrajetRequestDTO dto = new TrajetRequestDTO(1L, 1L, 3, pointsValides());

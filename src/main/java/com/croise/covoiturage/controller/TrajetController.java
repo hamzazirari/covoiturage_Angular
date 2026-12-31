@@ -19,6 +19,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/trajets")
@@ -29,6 +30,12 @@ import java.time.LocalDate;
 public class TrajetController {
 
     private final TrajetService trajetService;
+
+    @GetMapping
+    @Operation(summary = "Lister les trajets publiés")
+    public ResponseEntity<List<TrajetResponseDTO>> lister() {
+        return ResponseEntity.ok(trajetService.listerTrajets());
+    }
 
     @PostMapping
     @PreAuthorize("hasRole('CONDUCTEUR')")

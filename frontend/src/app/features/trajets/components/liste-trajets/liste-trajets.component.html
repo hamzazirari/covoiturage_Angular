@@ -1,0 +1,32 @@
+<section aria-labelledby="liste-trajets-title">
+  <h1 id="liste-trajets-title">Trajets</h1>
+
+  @if (trajetService.loading()) {
+    <p role="status">Chargement...</p>
+  } @else if (trajetService.error(); as erreur) {
+    <p role="alert">{{ erreur }}</p>
+  } @else {
+    <div class="filtres">
+      <label>
+        Ville de départ
+        <input type="search" [(ngModel)]="filtreDepartValue">
+      </label>
+      <label>
+        Ville d'arrivée
+        <input type="search" [(ngModel)]="filtreArriveeValue">
+      </label>
+    </div>
+
+    @if (trajetService.trajets().length === 0) {
+      <p>Aucun trajet disponible</p>
+    } @else if (trajetsFiltres().length === 0) {
+      <p>Aucun trajet ne correspond</p>
+    } @else {
+      <div class="liste-trajets">
+        @for (trajet of trajetsFiltres(); track trajet.id) {
+          <app-carte-trajet [trajet]="trajet" />
+        }
+      </div>
+    }
+  }
+</section>
